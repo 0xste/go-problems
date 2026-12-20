@@ -9,8 +9,14 @@ These defaults apply unless the owner says otherwise.
 - Never discard an error silently. Standard `testing`, table-driven tests.
 - Don't hand-edit generated code.
 
+## Testing
+- Behaviour from RFC 7807 is a Gherkin scenario in `spec/features/`, run by godog.
+- `spec/` is its own module. The library's `go.mod` requires nothing: keep it that way.
+- Library tests are table-driven and use only the standard library.
+- A bug fix starts with a test that fails.
+
 ## Checking
-- `pre-commit install` once. CI runs `pre-commit run --all-files` and `go test -race ./...`.
+- `pre-commit install` once. CI runs `pre-commit run --all-files` and `go test -race ./...` and `go -C spec test -race ./...`.
 - Add a new check to `.pre-commit-config.yaml`, not to the workflow.
 - Update the README in the same change as the behaviour.
 
