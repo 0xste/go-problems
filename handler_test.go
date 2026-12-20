@@ -23,6 +23,9 @@ func TestErrorHandlerMiddleware(t *testing.T) {
 
 	// Call the middleware and check the response
 	middleware.ServeHTTP(recorder, req)
+	if got, want := recorder.Header().Get("Content-Type"), "application/problem+json"; got != want {
+		t.Errorf("Content-Type = %q, want %q", got, want)
+	}
 	if recorder.Code != http.StatusInternalServerError {
 		t.Errorf("Expected status code %d but got %d", http.StatusInternalServerError, recorder.Code)
 	}
@@ -30,10 +33,10 @@ func TestErrorHandlerMiddleware(t *testing.T) {
 		http.StatusText(http.StatusInternalServerError),
 		"An internal server error occurred.",
 		http.StatusInternalServerError,
-		"test error",
+		"The request could not be completed.",
 	)
 	expectedProblem.WithContext(req.Context())
-	expectedProblem.WithExtension("instance", "/test")
+	expectedProblem.Instance = "/test"
 
 	actualProblem, err := ParseHTTPResponse(recorder.Result())
 	if err != nil {
@@ -41,5 +44,12 @@ func TestErrorHandlerMiddleware(t *testing.T) {
 	}
 	if !actualProblem.Equal(expectedProblem) {
 		t.Errorf("Expected HTTP problem %+v but got %+v", expectedProblem, actualProblem)
+	}
+}
+
+func TestWithExtension(t *testing.T) {
+	problem := NewProblemFactory("trace").NewHTTPProblem("type", "title", http.StatusBadRequest, "detail")
+	if err := problem.WithExtension("balance", 30); err != nil {
+		t.Fatalf("WithExtension(balance) = %v, want nil", err)
 	}
 }
