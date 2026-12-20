@@ -33,7 +33,7 @@ func TestProblemFactory_NewHTTPProblem(t *testing.T) {
 				TraceKey: pointyStr(traceId),
 			},
 			args: args{
-				ctx:         context.WithValue(context.Background(), traceId, "00000000-0000-0000-0000-000000000000"),
+				ctx:         context.WithValue(context.Background(), ctxKey(traceId), "00000000-0000-0000-0000-000000000000"),
 				problemType: "https://example.com/probs/out-of-credit",
 				title:       "You do not have enough credit",
 				status:      http.StatusForbidden,
@@ -81,6 +81,8 @@ func TestProblemFactory_NewHTTPProblem(t *testing.T) {
 		})
 	}
 }
+
+type ctxKey string
 
 func readBody(body io.ReadCloser) string {
 	all, err := io.ReadAll(body)
