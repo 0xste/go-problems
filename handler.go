@@ -1,6 +1,7 @@
 package problems
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 )
@@ -24,12 +25,12 @@ func (pf *ProblemFactory) ErrorHandlerMiddleware(next http.Handler) http.Handler
 					err.Error(),
 				)
 				problem.WithContext(ctx)
-				_ = problem.WithExtension("instance", path)
+				problem.Instance = path
 
 				// Write the HTTP Problem as the response
-				resp, err := problem.ToHTTPResponse()
+				w.Header().Set("Content-Type", "application/problem+json")
 				w.WriteHeader(http.StatusInternalServerError)
-				resp.Write(w)
+				_ = json.NewEncoder(w).Encode(problem) // the client has gone if this fails
 			}
 		}()
 		next.ServeHTTP(w, r)
