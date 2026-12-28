@@ -102,7 +102,7 @@ func (hs *HttpProblems) ToHTTPResponse() (*http.Response, error) {
 }
 
 func ParseHTTPResponse(resp *http.Response) (*HTTPProblem, error) {
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }() // reading is what can fail
 
 	// Read the response body
 	body, err := io.ReadAll(resp.Body)
@@ -136,7 +136,7 @@ func (hp *HTTPProblem) MarshalJSON() ([]byte, error) {
 		fieldStatus:   hp.Status,
 		fieldInstance: hp.Instance,
 	}
-	for extn, _ := range hp.extensions {
+	for extn := range hp.extensions {
 		if isReservedExtensionName(extn) {
 			return nil, &ErrReservedField{extn}
 		}
