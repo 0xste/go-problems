@@ -60,6 +60,9 @@ func (hp *HTTPProblem) WithExtension(key string, value any) error {
 	if isReservedExtensionName(key) {
 		return &ErrReservedField{key}
 	}
+	if hp.extensions == nil {
+		hp.extensions = map[string]any{}
+	}
 	hp.extensions[key] = value
 	return nil
 }
