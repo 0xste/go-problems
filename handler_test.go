@@ -33,7 +33,7 @@ func TestErrorHandlerMiddleware(t *testing.T) {
 		http.StatusText(http.StatusInternalServerError),
 		"An internal server error occurred.",
 		http.StatusInternalServerError,
-		"test error",
+		"The request could not be completed.",
 	)
 	expectedProblem.WithContext(req.Context())
 	expectedProblem.Instance = "/test"
