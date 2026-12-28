@@ -32,7 +32,7 @@ func TestToHTTPResponse(t *testing.T) {
 			if err != nil {
 				t.Fatalf("ToHTTPResponse() error = %v", err)
 			}
-			defer resp.Body.Close()
+			defer func() { _ = resp.Body.Close() }() // reading is what can fail
 			if resp.StatusCode != tt.wantStatus {
 				t.Errorf("ToHTTPResponse() status = %d, want %d", resp.StatusCode, tt.wantStatus)
 			}

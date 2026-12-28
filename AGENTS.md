@@ -15,7 +15,7 @@ These defaults apply unless the owner says otherwise.
 - A bug fix starts with a test that fails.
 
 ## Checking
-- `gofmt -l . && go vet ./... && go test -race ./...`, the same as CI.
+- `pre-commit install` once. `golangci-lint run && go vet ./... && go test -race ./...`, the same as CI.
 - Update the README in the same change as the behaviour.
 
 ## Git

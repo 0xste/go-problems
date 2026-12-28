@@ -112,7 +112,7 @@ func (hs *HttpProblems) ToHTTPResponse() (*http.Response, error) {
 
 // ParseHTTPResponse reads a problem from resp and closes its body. Extensions are not parsed.
 func ParseHTTPResponse(resp *http.Response) (*HTTPProblem, error) {
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }() // reading is what can fail
 
 	// Read the response body
 	body, err := io.ReadAll(resp.Body)

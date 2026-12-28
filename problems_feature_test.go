@@ -33,7 +33,7 @@ func (s *scenario) anExtension(key, value string) error {
 func (s *scenario) extensionRefused(key string) error {
 	var reserved *ErrReservedField
 	if err := s.problem.WithExtension(key, "x"); !errors.As(err, &reserved) {
-		return fmt.Errorf("WithExtension(%q) = %v, want ErrReservedField", key, err)
+		return fmt.Errorf("WithExtension(%q) = %w, want ErrReservedField", key, err)
 	}
 	return nil
 }
@@ -48,7 +48,7 @@ func (s *scenario) sent() error {
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }() // reading is what can fail
 	body, err := io.ReadAll(resp.Body)
 	s.status, s.header, s.body = resp.StatusCode, resp.Header, string(body)
 	return err
