@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: chore # passes the title check
     schedule:
       interval: monthly
     cooldown:
@@ -11,6 +13,8 @@ updates:
         patterns: ["*"]
   - package-ecosystem: gomod
     directory: /
+    commit-message:
+      prefix: chore # passes the title check
     schedule:
       interval: monthly
     cooldown:
@@ -20,6 +24,8 @@ updates:
         patterns: ["*"]
   - package-ecosystem: pre-commit
     directory: /
+    commit-message:
+      prefix: chore # passes the title check
     schedule:
       interval: monthly
     cooldown:

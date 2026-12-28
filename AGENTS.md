@@ -15,7 +15,8 @@ These defaults apply unless the owner says otherwise.
 - A bug fix starts with a test that fails.
 
 ## Checking
-- `pre-commit install` once. `golangci-lint run && go vet ./... && go test -race ./...`, the same as CI.
+- `pre-commit install` once. CI runs `pre-commit run --all-files` and `go test -race ./...`.
+- Add a new check to `.pre-commit-config.yaml`, not to the workflow.
 - Update the README in the same change as the behaviour.
 
 ## Git
