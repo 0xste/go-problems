@@ -9,6 +9,11 @@ These defaults apply unless the owner says otherwise.
 - Never discard an error silently. Standard `testing`, table-driven tests.
 - Don't hand-edit generated code.
 
+## Testing
+- Behaviour from RFC 7807 is a Gherkin scenario in `features/`, run by godog through `go test`.
+- Other logic gets table-driven tests with `cmp`. No assertion libraries.
+- A bug fix starts with a test that fails.
+
 ## Checking
 - `gofmt -l . && go vet ./... && go test -race ./...`, the same as CI.
 - Update the README in the same change as the behaviour.
